@@ -21,13 +21,14 @@ public class ElencoNumeriInteri {
     }
 
     public boolean hasAncoraElementi() {
-        if (this.elencoNumeri.length == 0) {
-            return false;
-        }
         return this.indiceNumeroCorrente < this.elencoNumeri.length;
     }
 
     public int getElementoSuccessivo() {
+
+        if (!hasAncoraElementi()) {
+            throw new IllegalStateException("Non ci sono più elementi da estrarre!");
+        }
         return this.elencoNumeri[this.indiceNumeroCorrente++];
     }
 
